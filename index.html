@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BMW Showcase — Pranoti Pawar</title>
+  <meta name="description" content="BMW models showcase — professional demo site by Pranoti Pawar" />
+
+  <style>
+    :root{
+      --bg:#060607;
+      --panel: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.06);
+      --accent:#00a0ff;
+      --accent-2:#0a2c7a;
+      --danger:#e60012;
+      --muted: rgba(255,255,255,0.65);
+      --glass-border: rgba(255,255,255,0.06);
+      --card-radius:12px;
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#040405 0%, #0a0a0b 60%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    /* ---------- NAV ---------- */
+    header.site-header{
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.35));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding: 12px 20px;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      justify-content:space-between;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:inherit;
+    }
+    .brand img{height:36px; width:auto}
+    .brand h1{
+      margin:0;font-size:18px;color:var(--accent);letter-spacing:0.6px;
+      font-weight:700;
+    }
+
+    nav.main-nav{display:flex; gap:14px; align-items:center;}
+    nav.main-nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:8px;
+      font-weight:600;
+      font-size:14px;
+      transition:color .22s, background .22s;
+    }
+    nav.main-nav a:hover{ color:#fff; background: rgba(255,255,255,0.02) }
+    nav.main-nav a.active{ color:var(--accent); background: rgba(0,160,255,0.06); box-shadow: 0 6px 18px rgba(0,160,255,0.06) }
+
+    /* ---------- HERO (video background) ---------- */
+    .hero{
+      position:relative;
+      min-height:72vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      overflow:hidden;
+    }
+    .hero video.bg{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:0;
+      filter:brightness(.44) contrast(.95);
+      transform:scale(1.03);
+    }
+    .hero .overlay{
+      position:absolute; inset:0; z-index:1;
+      background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.55) 60%);
+    }
+    .hero .content{
+      position:relative;
+      z-index:2;
+      padding: 40px 20px;
+      max-width:1000px;
+    }
+    .hero .eyebrow{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.03);
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:18px;
+      letter-spacing:1px;
+      font-size:13px;
+    }
+    .hero h2{
+      font-size: clamp(28px, 6vw, 64px);
+      margin:0;
+      line-height:1;
+      font-weight:800;
+      background: linear-gradient(90deg,var(--accent), var(--accent-2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.5);
+    }
+    .hero p{
+      margin-top:16px;
+      font-size:16px;
+      color:var(--muted);
+      max-width:720px;
+      margin-left:auto; margin-right:auto;
+    }
+    .hero .cta{
+      margin-top:22px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+    }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 16px;
+      border-radius:9px;
+      font-weight:700;
+      cursor:pointer;
+      border:1px solid transparent;
+      text-decoration:none;
+    }
+    .btn.primary{
+      background: linear-gradient(90deg,var(--accent), #0070d1);
+      color:#fff; box-shadow: 0 8px 30px rgba(0,160,255,0.12);
+    }
+    .btn.ghost{ background: transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.04) }
+
+    /* ---------- MODELS GRID ---------- */
+    main{ max-width:var(--max-width); margin:0 auto; padding:40px 20px; }
+    .section-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px }
+    .section-head h3{margin:0; font-size:20px; color:#fff}
+    .section-sub{ color:var(--muted); font-size:14px}
+
+    .grid{
+      display:grid;
+      gap:20px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--card-radius);
+      padding:14px;
+      border:1px solid var(--glass-border);
+      backdrop-filter: blur(6px);
+      transition: transform .28s ease, box-shadow .28s;
+      display:flex; flex-direction:column;
+    }
+    .card:hover{ transform:translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.45) }
+    .thumb{ width:100%; height:150px; border-radius:10px; object-fit:cover; display:block; margin-bottom:12px; }
+    .meta{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px }
+    .meta .name{ font-weight:800; color:#fff }
+    .meta .price{ font-weight:800; color: #cdeeff }
+    .fuel{ font-size:13px; color:var(--muted); margin-bottom:12px }
+    .card .actions{ margin-top:auto; display:flex; gap:10px; }
+
+    /* ---------- SHOWCASE VIDEO (wide embed) ---------- */
+    .showcase{
+      margin-top:36px;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .video-embed{ position:relative; padding-top:56.25%; background:#000; }
+    .video-embed iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+    /* ---------- LOGIN & OWNER ---------- */
+    .login-section{
+      margin-top:36px;
+      display:flex;
+      gap:24px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .login-box{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+      padding:18px;
+      border-radius:12px;
+      width:320px;
+      border:1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+    .login-box h4{ margin:0 0 12px 0; color:#fff }
+    .login-box input{
+      width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04);
+      background:transparent; color:#fff; margin-bottom:10px; outline:none;
+    }
+    .owner-card{
+      padding:18px; border-radius:12px; background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25));
+      color:var(--muted); border:1px solid rgba(255,255,255,0.03); min-width:220px;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-backdrop{
+      position:fixed; inset:0; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; z-index:80;
+    }
+    .modal{
+      width:100%; max-width:420px; background:#fff; color:#000; padding:18px; border-radius:12px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    }
+    .modal h4{ margin-top:0 }
+    .modal input, .modal select{ width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; margin-bottom:10px; }
+
+    /* ---------- FOOTER ---------- */
+    footer.site-footer{
+      padding:28px 20px; margin-top:28px; color:var(--muted);
+      border-top:1px solid rgba(255,255,255,0.02);
+      text-align:center;
+    }
+
+    /* ---------- small screens ---------- */
+    @media (max-width:900px){
+      .container{padding:12px}
+      .hero{min-height:62vh}
+      .login-section{flex-direction:column}
+      .login-box{width:100%}
+    }
+    @media (max-width:520px){
+      nav.main-nav{ display:none } /* simple: hide nav on very small screens */
+      .brand h1{ font-size:16px }
+    }
+
+    /* small visual helpers */
+    .muted{ color:var(--muted) }
+    .hidden{ display:none }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <a class="brand" href="#home" aria-label="BMW - Home">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg" alt="BMW logo">
+        <h1>BMW — Pranoti Pawar</h1>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#models" class="nav-link">Models</a>
+        <a href="#showcase" class="nav-link">Showcase</a>
+        <a href="#login" class="nav-link">Login</a>
+        <a href="#owner" class="nav-link">Owner</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO with background video -->
+  <section id="home" class="hero" role="region" aria-label="Hero">
+    <!-- background video (royalty-free sample). Replace with official BMW MP4 if you have it -->
+    <video class="bg" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="https://cdn.coverr.co/videos/coverr-driving-on-a-highway-2431/1080p.mp4" type="video/mp4">
+      <!-- fallback image if video unsupported -->
+    </video>
+
+    <div class="overlay" aria-hidden="true"></div>
+
+    <div class="content">
+      <div class="eyebrow">THE ULTIMATE DRIVING SHOWCASE</div>
+      <h2>Experience BMW — Performance, Craft & Design</h2>
+      <p class="muted">Explore the latest models with a professional showroom feel. Click a model to start the purchase flow, or watch the official showcase below.</p>
+
+      <div class="cta">
+        <a class="btn primary" href="#models">View Models</a>
+        <a class="btn ghost" href="#showcase">Watch Showcase</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN content -->
+  <main>
+
+    <!-- MODELS -->
+    <div class="section-head">
+      <div>
+        <h3>Featured M Series</h3>
+        <div class="section-sub">High-performance models crafted for driving pleasure.</div>
+      </div>
+      <div class="muted">Showing top picks • <small>Updated 2025</small></div>
+    </div>
+
+    <div id="models" class="grid" aria-live="polite">
+      <!-- Cards inserted via JS -->
+    </div>
+
+    <!-- SHOWCASE / EMBED -->
+    <section id="showcase" class="showcase" aria-label="Official showcase">
+      <div style="padding:18px; background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.45)); color:#fff;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <h3 style="margin:0;color:#fff">Official BMW Showcase</h3>
+          <div class="muted" style="font-size:13px">High-resolution promotional video</div>
+        </div>
+      </div>
+      <div class="video-embed">
+        <!-- Official YouTube embed (autoplay muted loop). Replace ID with preferred official BMW video if desired -->
+        <iframe src="c:\Users\Dell\Downloads\13127448_1920_1080_60fps.mp4" title="BMW Official Showcase" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- LOGIN + OWNER -->
+    <div class="login-section" id="login" style="margin-top:28px;">
+      <div class="login-box" aria-labelledby="loginTitle">
+        <h4 id="loginTitle">Member Login</h4>
+        <input id="loginUser" type="text" placeholder="Username or Email" aria-label="username or email" />
+        <input id="loginPass" type="password" placeholder="Password" aria-label="password" />
+        <button class="btn primary" style="width:100%; margin-top:6px;" onclick="fakeLogin()">Sign In</button>
+
+        
+      </div>
+
+      <aside class="owner-card" id="owner" aria-label="Owner">
+        <h4 style="margin-top:0; color:#fff">Owner</h4>
+        <p style="margin:6px 0 0 0"><strong>Pranoti Pawar</strong></p>
+        <p class="muted" style="margin-top:8px">BMW Enthusiast & Showcase Curator</p>
+        <div style="margin-top:12px;">
+          <a class="btn ghost" href="#" onclick="window.open('https://www.bmw.com','_blank')">Official BMW</a>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- BUY MODAL (hidden) -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal" role="document" aria-modal="true">
+      <h4 id="modalTitle">Buy — <span id="modalCar">Car</span></h4>
+      <p class="muted" style="margin-top:0">Fill details to confirm your interest. This demo doesn't collect data.</p>
+
+      <input id="buyerName" type="text" placeholder="Full name" />
+      <input id="buyerEmail" type="email" placeholder="Email address" />
+      <input id="buyerAddr" type="text" placeholder="Address (optional)" />
+      <select id="buyerPay">
+        <option value="">Select payment type</option>
+        <option>Credit Card</option>
+        <option>Debit Card</option>
+        <option>UPI</option>
+        <option>Net Banking</option>
+      </select>
+
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <button class="btn primary" onclick="submitPurchase()">Confirm</button>
+        <button class="btn ghost" onclick="closeModal()">Cancel</button>
+      </div>
+      <div id="modalMsg" style="margin-top:12px; color:green; display:none">Request sent — we'll contact you!</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    © 2025 BMW Showcase • Built by Pranoti Pawar &nbsp; • &nbsp;
+    <a href="#" style="color:var(--accent)">Privacy</a>
+  </footer>
+
+  <!-- ---------- SCRIPTS ---------- -->
+  <script>
+    // --- Sample models data (keeps close to your original) ---
+    const mSeriesCars = [
+      { name: "BMW M3", price: "$70,000", fuel: "Petrol", image: "https://amazingcarsanddrives.com/wp-content/uploads/2024/05/BMW-M3-.jpg" },
+      { name: "BMW M4", price: "$75,000", fuel: "Petrol", image: "https://media.hagerty.com/media/wp-content/uploads/2022/12/2022-BMW-M4-CSL-3.jpg" },
+      { name: "BMW M5", price: "$95,000", fuel: "Petrol", image: "https://tse2.mm.bing.net/th/id/OIP.95bQGqr6uCvz2nhT3OF2AQHaE8?pid=Api&P=0&h=180" },
+      { name: "BMW M8", price: "$135,000", fuel: "Petrol", image: "https://www.topgear.com/sites/default/files/cars-car/carousel/2019/10/bmw_m8_coupe_fire_red_033.jpg" },
+      { name: "BMW X5 M", price: "$115,000", fuel: "Petrol", image: "https://cdn.bmwblog.com/wp-content/uploads/2023/05/BMW-X5-M-by-Manhart-1.jpg" },
+      { name: "BMW X6 M", price: "$120,000", fuel: "Petrol", image: "https://cdn.motor1.com/images/mgl/ZnM07K/s1/bmw-x6-m-competition-teste-br.jpg" },
+      { name: "BMW M340d", price: "$65,000", fuel: "Diesel", image: "https://tse3.mm.bing.net/th/id/OIP.-5R5Nr7ZKwEJG5j9-TXjpwHaE8?pid=Api&P=0&h=180" },
+      { name: "BMW X5 M50d", price: "$95,000", fuel: "Diesel", image: "https://www.autocar.co.uk/sites/autocar.co.uk/files/images/car-reviews/first-drives/legacy/bmw_x5_m50d_3.jpg" },
+      { name: "BMW X6 M50d", price: "$100,000", fuel: "Diesel", image: "https://www.automobile-magazine.fr/asset/cms/174406/config/123159/p90373770-highres.jpg" }
+ 
+    ];
+
+    // --- Render cards ---
+    const grid = document.getElementById('models');
+    mSeriesCars.forEach(car=>{
+      const el = document.createElement('article');
+      el.className = 'card';
+      el.innerHTML = `
+        <img class="thumb" loading="lazy" src="${car.image}" alt="${car.name}">
+        <div class="meta">
+          <div class="name">${car.name}</div>
+          <div class="price">${car.price}</div>
+        </div>
+        <div class="fuel"><strong>Fuel:</strong> ${car.fuel}</div>
+        <div class="actions">
+          <button class="btn primary" onclick="openModal('${car.name}')">Buy Now</button>
+          <a class="btn ghost" href="#showcase">Watch</a>
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+
+    // --- Modal logic ---
+    const backdrop = document.getElementById('modalBackdrop');
+    const modalCar = document.getElementById('modalCar');
+    function openModal(carName){
+      modalCar.textContent = carName;
+      backdrop.style.display = 'flex';
+      backdrop.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){
+      backdrop.style.display = 'none';
+      backdrop.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      document.getElementById('modalMsg').style.display='none';
+    }
+    function submitPurchase(){
+      const name = document.getElementById('buyerName').value.trim();
+      const email = document.getElementById('buyerEmail').value.trim();
+      if(!name || !email){
+        alert('Please enter name and email to proceed.');
+        return;
+      }
+      // In a real app: send to server here. We'll show a success state.
+      document.getElementById('modalMsg').style.display='block';
+      setTimeout(closeModal, 1600);
+    }
+
+    // Close modal on ESC or click outside
+    backdrop.addEventListener('click', (e)=>{
+      if(e.target === backdrop) closeModal();
+    });
+    window.addEventListener('keydown', e => {
+      if(e.key === 'Escape') closeModal();
+    });
+
+    // --- Simple fake login for demo ---
+    function fakeLogin(){
+      const u = document.getElementById('loginUser').value.trim();
+      if(!u){ alert('Enter username (demo)'); return; }
+      alert('Welcome, ' + u + ' — demo sign-in successful.');
+    }
+
+    // --- Scroll spy for nav (active link highlight) ---
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id = '#' + entry.target.id;
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+        }
+      });
+    }, { root: null, threshold: 0.45 });
+    sections.forEach(s => { if(s) observer.observe(s) });
+
+    // Accessibility: reduce motion respecting user preference
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(prefersReduced.matches){
+      document.documentElement.style.scrollBehavior = 'auto';
+    }
+  </script>
+</body>
+</html>                                                                                                                                                                  
